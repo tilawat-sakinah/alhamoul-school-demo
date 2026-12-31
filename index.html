@@ -21,66 +21,90 @@
   </div>
   <nav class="nav wrap" id="nav" aria-label="صفحات الموقع"><a href="index.html" aria-current="page">الرئيسية</a><a href="news.html">الأخبار</a><a href="schedule.html">الجدول</a><a href="portal.html">بوابة الطالب</a><a href="gallery.html">المعرض</a><a href="parents.html">أولياء الأمور</a><a href="register.html">التسجيل</a><a href="contact.html">تواصل</a></nav>
 </header>
-<main id="main" class="wrap">
-
+<main id="main">
 <section class="hero">
-  <img src="hero.jpg" alt="مبنى المدرسة وفناء واسع في ضوء الشمس" width="1400" height="788" fetchpriority="high">
-  <div class="hero-card">
-    <p>انضباط ومتابعة، ونتيجة تليق بجهد الطالب وأسرته.</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="portal.html">بوابة الطالب</a>
-      <a class="btn" href="schedule.html">جدول الحصص</a>
-      <a class="btn" href="register.html">التسجيل</a>
+  <div class="wrap hero-in">
+    <div>
+      <div class="hero-rule"></div>
+      <h1>مدرسة الحامول الثانوية بنين</h1>
+      <p class="lead">بوابة الطالب، جدول الحصص، الأخبار، والتسجيل — كل ما يخص المدرسة في مكان واحد، يفتح على الموبايل بسرعة.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="portal.html">بوابة الطالب</a>
+        <a class="btn" href="register.html">التسجيل</a>
+        <a class="btn" href="schedule.html">جدول الحصص</a>
+      </div>
     </div>
+    <img class="hero-img" src="hero.jpg" alt="مبنى المدرسة وفناء واسع في ضوء الشمس" width="1400" height="788" fetchpriority="high">
   </div>
 </section>
 
-<section class="sec">
-  <div class="sec-head"><div><p class="eyebrow">ابحث عن ابنك</p><h2>نتيجة الطالب والغياب والتقييمات</h2></div></div>
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">الخدمات</p><h2>ابدأ من هنا</h2></div></div>
+  <div class="grid g3">
+    <a class="card svc" href="portal.html"><h3>بوابة الطالب</h3><p class="muted small">الغياب، التقييمات الأسبوعية، والنتيجة بكود الطالب.</p></a>
+    <a class="card svc" href="schedule.html"><h3>جدول الحصص</h3><p class="muted small">حصة اليوم، حصص الغد، والجدول الأسبوعي كامل.</p></a>
+    <a class="card svc" href="news.html"><h3>الأخبار والإعلانات</h3><p class="muted small">كل إعلان بتاريخه، وأرشيف شهري.</p></a>
+    <a class="card svc" href="register.html"><h3>التسجيل والاستفسارات</h3><p class="muted small">نموذج يجمع بياناتك ويرسلها للمدرسة على واتساب.</p></a>
+    <a class="card svc" href="parents.html"><h3>أولياء الأمور</h3><p class="muted small">المستندات، المصروفات، الزي، والباص.</p></a>
+    <a class="card svc" href="contact.html"><h3>تواصل</h3><p class="muted small">بيانات المدرسة ومواعيد الاستقبال.</p></a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">بحث سريع</p><h2>نتيجة الطالب والغياب والتقييمات</h2></div></div>
   <form class="card" id="quickLookup" style="max-width:640px">
     <p class="muted small">اكتب كود الطالب مع آخر أربعة أرقام من الرقم القومي. البيانات لا تظهر لأي طالب آخر.</p>
     <div class="form" style="max-width:none">
       <div class="field"><label for="qcode">كود الطالب</label><input id="qcode" class="ltr" inputmode="numeric" autocomplete="off" placeholder="مثال: 100234"></div>
       <div class="field"><label for="qpin">آخر ٤ أرقام من الرقم القومي</label><input id="qpin" class="ltr" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="٤ أرقام"></div>
-      <div class="btn-row"><button class="btn btn-teal" type="submit">عرض النتيجة</button></div>
+      <div class="btn-row"><button class="btn btn-gold" type="submit">عرض النتيجة</button></div>
       <p class="hint" id="qerr" role="alert"></p>
     </div>
   </form>
-</section>
+</div></section>
 
-<section class="sec">
+<section class="sec"><div class="wrap">
   <div class="sec-head"><h2>حصص اليوم</h2><a class="btn btn-sm" href="schedule.html">الأسبوع كامل</a></div>
   <div class="tabs" id="homeGrades" role="tablist"></div>
   <div class="card" id="homeToday"></div>
-</section>
+</div></section>
 
-<section class="sec">
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">كلمة الإدارة</p><h2>كلمة مدير المدرسة</h2></div></div>
+  <div class="principal">
+    <p>نؤمن أن بناء الطالب علميًا وسلوكيًا هو الأساس، وأن الانضباط والمتابعة المستمرة هما الطريق إلى نتيجة تليق بجهد الطالب وأسرته. هذا الموقع جُعل ليقصّر المسافة بين البيت والمدرسة.</p>
+    <p class="who">مدير المدرسة<span class="todo">الاسم يُضاف من المدرسة</span></p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">المدرسة في أرقام</p><h2>أرقام تُضاف من الإدارة</h2></div></div>
+  <div class="slots">
+    <div class="slot"><b>يُضاف</b><span>عدد الطلاب</span></div>
+    <div class="slot"><b>يُضاف</b><span>عدد الفصول</span></div>
+    <div class="slot"><b>يُضاف</b><span>عدد المعلمين</span></div>
+    <div class="slot"><b>2026 / 2027</b><span>العام الدراسي</span></div>
+  </div>
+  <p class="muted small" style="margin-top:10px">لا نضع أرقامًا لم تُعطها لنا المدرسة. كل خانة «يُضاف» تتحول إلى الرقم الحقيقي بمجرد أن ترسله الإدارة.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
   <div class="sec-head"><h2>آخر الأخبار</h2><a class="btn btn-sm" href="news.html">كل الأخبار</a></div>
-  <div class="grid g3"><article class="card">
-  <div class="meta"><span class="chip">إداري</span><time datetime="2026-12-31">31 ديسمبر 2026</time><span class="chip chip-dark">مثبت</span></div>
-  <h3>فتح باب التسجيل للصف الأول الثانوي للعام الدراسي القادم</h3><p class="muted">استقبال طلبات أولياء الأمور عبر الموقع، ثم مراجعة المستندات في المدرسة.</p></article>
-<article class="card">
-  <div class="meta"><span class="chip">تعليمي</span><time datetime="2026-12-28">28 ديسمبر 2026</time></div>
-  <h3>جداول مراجعة نصف العام لصفوف النقل</h3><p class="muted">كل صف له جدول مراجعة منفصل، ويُعلن قبل أسبوع من بداية المراجعة.</p></article>
-<article class="card">
-  <div class="meta"><span class="chip">أنشطة</span><time datetime="2026-12-24">24 ديسمبر 2026</time></div>
-  <h3>معرض العلوم السنوي: فتح باب المشاركة</h3><p class="muted">فرق من كل صف تقدم مشروعاتها، والتسجيل عبر مشرف النشاط.</p></article></div>
-</section>
+  <div class="grid g3">
+    <article class="card"><div class="meta"><span class="chip">إداري</span><time datetime="2026-12-31">31 ديسمبر 2026</time><span class="chip chip-dark">مثبت</span></div><h3>فتح باب التسجيل للصف الأول الثانوي للعام الدراسي القادم</h3><p class="muted small">استقبال طلبات أولياء الأمور عبر الموقع، ثم مراجعة المستندات في المدرسة.</p></article>
+    <article class="card"><div class="meta"><span class="chip">تعليمي</span><time datetime="2026-12-28">28 ديسمبر 2026</time></div><h3>جداول مراجعة نصف العام لصفوف النقل</h3><p class="muted small">كل صف له جدول مراجعة منفصل، ويُعلن قبل أسبوع من بداية المراجعة.</p></article>
+    <article class="card"><div class="meta"><span class="chip">أنشطة</span><time datetime="2026-12-24">24 ديسمبر 2026</time></div><h3>معرض العلوم السنوي: فتح باب المشاركة</h3><p class="muted small">فرق من كل صف تقدم مشروعاتها، والتسجيل عبر مشرف النشاط.</p></article>
+  </div>
+</div></section>
 
-<section class="sec">
+<section class="sec"><div class="wrap">
   <div class="sec-head"><h2>المدرسة في صور</h2><a class="btn btn-sm" href="gallery.html">المعرض</a></div>
   <div class="gal">
     <button class="shot" data-full="classroom.jpg"><img src="classroom.jpg" alt="فصل دراسي ومعلم يكتب على السبورة" loading="lazy" width="900" height="600"><span>فصل دراسي</span></button>
     <button class="shot" data-full="lab.jpg"><img src="lab.jpg" alt="معمل علوم وطلاب" loading="lazy" width="900" height="600"><span>معمل العلوم</span></button>
     <button class="shot" data-full="library.jpg"><img src="library.jpg" alt="مكتبة المدرسة" loading="lazy" width="900" height="600"><span>المكتبة</span></button>
   </div>
-</section>
-
-<section class="sec">
-  <div class="sec-head"><h2>تواصل مع المدرسة</h2><a class="btn btn-sm" href="contact.html">صفحة التواصل</a></div>
-  <p class="lead">للاستفسار عن التسجيل أو الغياب أو أي إجراء إداري، ابدأ من صفحة التواصل أو أرسل طلبك من نموذج التسجيل.</p>
-</section>
-
+</div></section>
 </main>
 <footer>
   <div class="wrap">
