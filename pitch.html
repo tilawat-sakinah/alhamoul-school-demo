@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عرض تشغيل — مدرسة الحامول الثانوية بنين</title>
+<meta name="description" content="عرض تشغيل لنظام المدرسة: بوابة، مسح كارت، شهادة، لوحة مدير.">
+<meta name="theme-color" content="#0f2740">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html"><span class="brand-mark">ح</span><span>مدرسة الحامول الثانوية بنين<small>الحامول، كفر الشيخ</small></span></a>
+    <span class="head-spacer"></span>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">القائمة</button>
+    <button class="icon-btn" id="themeBtn" aria-pressed="false" title="تبديل الوضع الليلي">ليلي</button>
+  </div>
+  <nav class="nav wrap" id="nav" aria-label="صفحات الموقع">
+    <a href="index.html">الرئيسية</a><a href="news.html">الأخبار</a><a href="schedule.html">الجدول</a><a href="portal.html">بوابة الطالب</a><a href="gallery.html">المعرض</a><a href="parents.html">أولياء الأمور</a><a href="register.html">التسجيل</a><a href="contact.html">تواصل</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero"><div class="wrap hero-in">
+  <div>
+    <div class="hero-rule"></div>
+    <span class="chip" style="background:#b8912f;color:#0f2740">عرض تشغيل</span>
+    <h1>من بوابة المدرسة للشهادة</h1>
+    <p class="lead">كل قسم على الصفحة دي بيتجرب بضغطة. الأقسام المعلَّمة «بيانات تجريبية» محاكاة، والبوابة الحقيقية مربوطة بقاعدة البيانات.</p>
+    <div class="btn-row"><a class="btn btn-primary" href="#gate">جرّب المسح</a><a class="btn" href="portal.html">البوابة الحقيقية</a></div>
+  </div>
+  <img class="hero-img" src="hero.jpg" alt="مبنى المدرسة وفناء واسع" width="1400" height="788">
+</div></section>
+
+<section class="sec" id="gate"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">محاكاة</p><h2>بوابة المدرسة: مسح كارت الطالب</h2></div><span class="chip chip-red">بيانات تجريبية</span></div>
+  <div class="card">
+    <p class="muted small">محاكاة داخل الصفحة: مفيش قراءة حقيقية لكارت ولا رسالة بتتبعت. الغرض إن الإدارة تشوف الشكل والخطوات.</p>
+    <div class="stat">
+      <div><b id="gateCount">٠</b><span>حاضر النهاردة</span></div>
+      <div><b id="gateLate">٠</b><span>متأخر</span></div>
+      <div><b id="gateAbsent">٣</b><span>غايب</span></div>
+      <div><b id="gateRate">٠٪</b><span>نسبة الحضور</span></div>
+    </div>
+    <div class="btn-row" style="margin-top:14px"><button class="btn btn-gold" id="scanBtn" type="button">امسح كارت الطالب</button><button class="btn btn-sm" id="resetBtn" type="button">تصفير</button></div>
+    <div id="scanOut" style="margin-top:14px"></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">نموذج</p><h2>شهادة نتيجة الترم مع رمز QR</h2></div><span class="chip chip-red">بيانات تجريبية</span></div>
+  <div class="cert">
+    <div class="cert-head"><b>مدرسة الحامول الثانوية بنين</b><small>نموذج شهادة — بيانات تجريبية</small></div>
+    <div class="cert-body">
+      <p><b>الطالب:</b> طالب تجريبي ١ &nbsp;·&nbsp; <b>الصف:</b> الأول الثانوي &nbsp;·&nbsp; <b>الفصل:</b> ١/١</p>
+      <div class="kv">
+        <div><span>اللغة العربية</span><span>42 من 50</span></div>
+        <div><span>اللغة الإنجليزية</span><span>39 من 50</span></div>
+        <div><span>الرياضيات</span><span>35 من 50</span></div>
+        <div><span>الأحياء</span><span>45 من 50</span></div>
+        <div><span>الكيمياء</span><span>40 من 50</span></div>
+      </div>
+      <p style="margin-top:12px"><b>المجموع:</b> 201 من 250</p>
+    </div>
+    <div class="cert-qr"><?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#0f2740" d="M2 2.5h7m1 0h1m1 0h1m1 0h3m1 0h4m4 0h1m1 0h3m1 0h7m-37 1h1m5 0h1m5 0h1m2 0h3m2 0h3m1 0h2m4 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h6m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m2 0h2m3 0h2m3 0h1m1 0h4m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h6m1 0h2m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m3 0h1m5 0h2m1 0h2m1 0h3m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h3m2 0h3m1 0h4m1 0h1m1 0h1m1 0h2m-28 1h1m3 0h1m1 0h3m1 0h3m1 0h2m2 0h1m3 0h3m3 0h6m2 0h1m-37 1h1m2 0h3m4 0h1m3 0h1m1 0h1m2 0h3m2 0h5m3 0h1m2 0h1m-36 1h2m1 0h1m1 0h3m2 0h1m1 0h3m1 0h2m2 0h4m1 0h1m1 0h1m-27 1h1m2 0h1m2 0h2m2 0h1m2 0h1m2 0h2m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m2 0h2m-33 1h4m1 0h2m2 0h2m1 0h1m1 0h1m1 0h6m3 0h3m3 0h3m-36 1h1m2 0h2m1 0h2m2 0h2m1 0h5m3 0h7m3 0h2m-33 1h2m2 0h2m4 0h1m1 0h1m1 0h1m2 0h1m1 0h4m1 0h3m3 0h4m-35 1h1m3 0h2m1 0h3m2 0h4m5 0h1m1 0h1m3 0h2m2 0h2m1 0h1m1 0h1m-36 1h3m1 0h3m2 0h3m3 0h1m3 0h1m2 0h2m4 0h3m1 0h2m1 0h1m-36 1h2m2 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h2m1 0h1m1 0h2m3 0h1m1 0h2m-36 1h2m3 0h4m1 0h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h2m2 0h5m1 0h2m-33 1h1m5 0h3m4 0h3m1 0h6m1 0h1m4 0h2m1 0h2m-36 1h2m4 0h2m3 0h4m1 0h2m2 0h5m4 0h3m2 0h1m-35 1h1m1 0h1m1 0h2m1 0h3m3 0h4m1 0h1m2 0h1m1 0h1m2 0h3m2 0h2m2 0h1m-35 1h2m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m5 0h2m2 0h1m2 0h5m-35 1h1m1 0h2m4 0h2m3 0h1m3 0h4m1 0h2m2 0h1m4 0h2m1 0h1m-34 1h1m2 0h3m1 0h1m1 0h3m2 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h4m1 0h3m-36 1h2m2 0h1m2 0h2m2 0h3m2 0h2m1 0h3m1 0h1m2 0h3m2 0h4m-32 1h1m1 0h5m3 0h1m2 0h2m2 0h4m1 0h1m1 0h1m2 0h1m-29 1h1m1 0h1m4 0h3m1 0h2m2 0h1m3 0h4m1 0h1m2 0h1m1 0h2m1 0h3m-37 1h4m2 0h1m5 0h1m2 0h1m1 0h1m1 0h4m1 0h1m2 0h6m1 0h1m1 0h1m-29 1h1m2 0h1m2 0h5m1 0h1m1 0h2m2 0h3m3 0h1m-33 1h7m1 0h1m1 0h6m2 0h1m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m-36 1h1m5 0h1m2 0h3m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m3 0h1m3 0h4m-36 1h1m1 0h3m1 0h1m1 0h4m2 0h3m2 0h2m2 0h1m4 0h8m-36 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m4 0h2m2 0h2m2 0h2m1 0h3m1 0h2m1 0h1m-37 1h1m1 0h3m1 0h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h4m-31 1h1m5 0h1m2 0h1m2 0h2m1 0h7m1 0h1m2 0h2m2 0h1m1 0h1m1 0h2m-36 1h7m1 0h2m1 0h2m1 0h1m2 0h1m2 0h5m4 0h1m1 0h1m2 0h3"/></g></svg>
+<small>امسح الرمز للتأكد من الشهادة</small></div>
+  </div>
+  <p class="muted small">الرمز بيوصل لصفحة تحقق. في النسخة الحقيقية كل شهادة لها كودها الخاص، والرمز يتولد من قاعدة البيانات.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">لوحة المدير</p><h2>نظرة التشغيل النهاردة</h2></div><span class="chip chip-red">بيانات تجريبية</span></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>الحضور حسب الصف</h3>
+      <div class="bars">
+        <div class="bar"><span class="muted">الأول الثانوي</span><span class="track"><i style="width:94%"></i></span><span>94٪</span></div>
+        <div class="bar"><span class="muted">الثاني الثانوي</span><span class="track"><i style="width:88%"></i></span><span>88٪</span></div>
+        <div class="bar"><span class="muted">الثالث الثانوي</span><span class="track"><i style="width:91%"></i></span><span>91٪</span></div>
+      </div>
+      <p class="muted small">أرقام عيّنة للعرض.</p>
+    </div>
+    <div class="card">
+      <h3>طلاب محتاجين متابعة</h3>
+      <div class="rows">
+        <div class="row"><div class="row-main"><div class="row-name">طالب تجريبي ٢</div><div class="row-detail">غياب ١٦ يوم متصل — يحتاج إنذار غياب</div></div><span class="chip chip-red">غياب</span></div>
+        <div class="row"><div class="row-main"><div class="row-name">طالب تجريبي ٣</div><div class="row-detail">نزل في مادتين على التوالي</div></div><span class="chip chip-red">درجات</span></div>
+        <div class="row"><div class="row-main"><div class="row-name">طالبة تجريبية ٤</div><div class="row-detail">غياب متكرر أيام الأحد</div></div><span class="chip chip-red">نمط</span></div>
+      </div>
+      <p class="muted small">قائمة عيّنة للعرض، والقائمة الحقيقية تتولد من البيانات.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">لوحة الشرف</p><h2>الأوائل هذا الأسبوع</h2></div><span class="chip chip-red">بيانات تجريبية</span></div>
+  <div class="card"><div class="rows">
+    <div class="row"><div class="row-n">1</div><div class="row-main"><div class="row-name">طالب تجريبي ٥</div><div class="row-detail">الأول الثانوي — حضور كامل</div></div><span class="chip">96٪</span></div>
+    <div class="row"><div class="row-n">2</div><div class="row-main"><div class="row-name">طالبة تجريبية ٦</div><div class="row-detail">الثاني الثانوي</div></div><span class="chip">94٪</span></div>
+    <div class="row"><div class="row-n">3</div><div class="row-main"><div class="row-name">طالب تجريبي ٧</div><div class="row-detail">الثالث الثانوي</div></div><span class="chip">93٪</span></div>
+  </div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">مساعد</p><h2>أسئلة أولياء الأمور</h2></div></div>
+  <div class="card">
+    <p class="muted small">إجابات جاهزة من اللي المدرسة كتبته. أي سؤال لسه المدرسة ما جاوبتش عليه، المساعد بيقول كده صريح.</p>
+    <div class="btn-row" id="askChips">
+      <button class="btn btn-sm" type="button" data-q="documents">المستندات المطلوبة</button>
+      <button class="btn btn-sm" type="button" data-q="fees">المصروفات</button>
+      <button class="btn btn-sm" type="button" data-q="uniform">الزي المدرسي</button>
+      <button class="btn btn-sm" type="button" data-q="bus">الباص</button>
+      <button class="btn btn-sm" type="button" data-q="absence">متابعة الغياب</button>
+    </div>
+    <div id="askOut" style="margin-top:12px"></div>
+  </div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fl"><a href="index.html">الرئيسية</a><a href="portal.html">بوابة الطالب</a><a href="admin.html">دخول الإدارة</a></div>
+    <p>مدرسة الحامول الثانوية بنين — الحامول، كفر الشيخ.</p>
+    <p class="small">الأقسام المعلَّمة «بيانات تجريبية» محاكاة للعرض فقط: مفيش أسماء أو أرقام حقيقية، ولا رسائل بتتبعت من الصفحة.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="pitch.js"></script>
+</body>
+</html>
