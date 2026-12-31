@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المعرض — مدرسة الحامول الثانوية بنين</title>
+<meta name="description" content="صور من المدرسة.">
+<meta name="theme-color" content="#fdfcfb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html"><span class="brand-mark">ح</span><span>مدرسة الحامول الثانوية بنين<small>الحامول، كفر الشيخ</small></span></a>
+    <span class="head-spacer"></span>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">القائمة</button>
+    <button class="icon-btn" id="themeBtn" aria-pressed="false" title="تبديل الوضع الليلي">ليلي</button>
+  </div>
+  <nav class="nav wrap" id="nav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><a href="news.html">الأخبار</a><a href="schedule.html">الجدول</a><a href="portal.html">بوابة الطالب</a><a href="gallery.html" aria-current="page">المعرض</a><a href="parents.html">أولياء الأمور</a><a href="register.html">التسجيل</a><a href="contact.html">تواصل</a></nav>
+</header>
+<main id="main" class="wrap">
+
+<section class="sec">
+  <p class="eyebrow">المعرض</p>
+  <h1>المدرسة في صور</h1>
+  <p class="lead">صور مضغوطة تُحمَّل عند الحاجة فقط، حتى تفتح بسرعة على النت الضعيف.</p>
+  <div class="gal"><button class="shot" data-full="assets/hero.jpg"><img src="assets/hero.jpg" alt="مبنى المدرسة وفناء واسع" loading="lazy" width="900" height="600"><span>المبنى والفناء</span></button><button class="shot" data-full="assets/classroom.jpg"><img src="assets/classroom.jpg" alt="فصل دراسي ومعلم يكتب على السبورة" loading="lazy" width="900" height="600"><span>فصل دراسي</span></button><button class="shot" data-full="assets/lab.jpg"><img src="assets/lab.jpg" alt="معمل علوم وطلاب" loading="lazy" width="900" height="600"><span>معمل العلوم</span></button><button class="shot" data-full="assets/library.jpg"><img src="assets/library.jpg" alt="مكتبة المدرسة" loading="lazy" width="900" height="600"><span>المكتبة</span></button><button class="shot" data-full="assets/yard.jpg"><img src="assets/yard.jpg" alt="ملعب المدرسة" loading="lazy" width="900" height="600"><span>الملعب</span></button></div>
+  <p class="muted small" style="margin-top:12px">الصور توضيحية، وتُستبدل بصور المدرسة.</p>
+</section>
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة">
+  <img id="lbImg" alt="">
+  <div class="lb-bar"><button id="lbPrev">السابق</button><button id="lbClose">إغلاق</button><button id="lbNext">التالي</button></div>
+</div>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <a href="about.html">عن المدرسة</a>
+      <a href="guide.html">دليل التحديث</a>
+      <a href="portal.html">بوابة الطالب</a>
+      <a href="admin.html">دخول الإدارة</a>
+      <a href="contact.html">تواصل</a>
+    </div>
+    <p>مدرسة الحامول الثانوية بنين — الحامول، كفر الشيخ. الموقع لا يستخدم أي تتبع أو إعلانات أو سكربتات خارجية.</p>
+    <p class="small">الصور توضيحية، والبيانات المعلَّمة «يُضاف من المدرسة» تحددها الإدارة.</p>
+  </div>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/gallery.js"></script>
+</body>
+</html>

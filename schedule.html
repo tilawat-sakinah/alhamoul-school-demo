@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جدول الحصص — مدرسة الحامول الثانوية بنين</title>
+<meta name="description" content="جدول حصص كل صف، وحصص اليوم.">
+<meta name="theme-color" content="#fdfcfb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html"><span class="brand-mark">ح</span><span>مدرسة الحامول الثانوية بنين<small>الحامول، كفر الشيخ</small></span></a>
+    <span class="head-spacer"></span>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">القائمة</button>
+    <button class="icon-btn" id="themeBtn" aria-pressed="false" title="تبديل الوضع الليلي">ليلي</button>
+  </div>
+  <nav class="nav wrap" id="nav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><a href="news.html">الأخبار</a><a href="schedule.html" aria-current="page">الجدول</a><a href="portal.html">بوابة الطالب</a><a href="gallery.html">المعرض</a><a href="parents.html">أولياء الأمور</a><a href="register.html">التسجيل</a><a href="contact.html">تواصل</a></nav>
+</header>
+<main id="main" class="wrap">
+
+<section class="sec">
+  <p class="eyebrow">الجداول</p>
+  <h1>جدول الحصص</h1>
+  <p class="lead">اختر الصف، وابدأ بحصص اليوم. الجدول الأسبوعي كامل تحت.</p>
+  <div class="tabs" id="gradeTabs" role="tablist"></div>
+  <div class="tabs" id="viewTabs" role="tablist">
+    <button class="tab" data-view="today" aria-selected="true">حصص اليوم</button>
+    <button class="tab" data-view="week" aria-selected="false">الأسبوع كامل</button>
+  </div>
+  <div id="schedOut"></div>
+  <div class="note" style="margin-top:16px">أوقات بداية ونهاية كل حصة تُضاف من المدرسة، وتظهر هنا بمجرد إضافتها.</div>
+  <p class="muted small" id="gradeNote"></p>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <a href="about.html">عن المدرسة</a>
+      <a href="guide.html">دليل التحديث</a>
+      <a href="portal.html">بوابة الطالب</a>
+      <a href="admin.html">دخول الإدارة</a>
+      <a href="contact.html">تواصل</a>
+    </div>
+    <p>مدرسة الحامول الثانوية بنين — الحامول، كفر الشيخ. الموقع لا يستخدم أي تتبع أو إعلانات أو سكربتات خارجية.</p>
+    <p class="small">الصور توضيحية، والبيانات المعلَّمة «يُضاف من المدرسة» تحددها الإدارة.</p>
+  </div>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/schedule.js"></script>
+</body>
+</html>

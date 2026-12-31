@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدرسة الحامول الثانوية بنين — الحامول، كفر الشيخ</title>
+<meta name="description" content="موقع مدرسة الحامول الثانوية بنين: الأخبار، جدول الحصص، بوابة الطالب، والتسجيل.">
+<meta name="theme-color" content="#fdfcfb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html"><span class="brand-mark">ح</span><span>مدرسة الحامول الثانوية بنين<small>الحامول، كفر الشيخ</small></span></a>
+    <span class="head-spacer"></span>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">القائمة</button>
+    <button class="icon-btn" id="themeBtn" aria-pressed="false" title="تبديل الوضع الليلي">ليلي</button>
+  </div>
+  <nav class="nav wrap" id="nav" aria-label="صفحات الموقع"><a href="index.html" aria-current="page">الرئيسية</a><a href="news.html">الأخبار</a><a href="schedule.html">الجدول</a><a href="portal.html">بوابة الطالب</a><a href="gallery.html">المعرض</a><a href="parents.html">أولياء الأمور</a><a href="register.html">التسجيل</a><a href="contact.html">تواصل</a></nav>
+</header>
+<main id="main" class="wrap">
+
+<section class="hero">
+  <img src="assets/hero.jpg" alt="مبنى المدرسة وفناء واسع في ضوء الشمس" width="1400" height="788" fetchpriority="high">
+  <div class="hero-card">
+    <p>انضباط ومتابعة، ونتيجة تليق بجهد الطالب وأسرته.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="portal.html">بوابة الطالب</a>
+      <a class="btn" href="schedule.html">جدول الحصص</a>
+      <a class="btn" href="register.html">التسجيل</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><div><p class="eyebrow">ابحث عن ابنك</p><h2>نتيجة الطالب والغياب والتقييمات</h2></div></div>
+  <form class="card" id="quickLookup" style="max-width:640px">
+    <p class="muted small">اكتب كود الطالب مع آخر أربعة أرقام من الرقم القومي. البيانات لا تظهر لأي طالب آخر.</p>
+    <div class="form" style="max-width:none">
+      <div class="field"><label for="qcode">كود الطالب</label><input id="qcode" class="ltr" inputmode="numeric" autocomplete="off" placeholder="مثال: 100234"></div>
+      <div class="field"><label for="qpin">آخر ٤ أرقام من الرقم القومي</label><input id="qpin" class="ltr" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="٤ أرقام"></div>
+      <div class="btn-row"><button class="btn btn-teal" type="submit">عرض النتيجة</button></div>
+      <p class="hint" id="qerr" role="alert"></p>
+    </div>
+  </form>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><h2>حصص اليوم</h2><a class="btn btn-sm" href="schedule.html">الأسبوع كامل</a></div>
+  <div class="tabs" id="homeGrades" role="tablist"></div>
+  <div class="card" id="homeToday"></div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><h2>آخر الأخبار</h2><a class="btn btn-sm" href="news.html">كل الأخبار</a></div>
+  <div class="grid g3"><article class="card">
+  <div class="meta"><span class="chip">إداري</span><time datetime="2026-12-31">31 ديسمبر 2026</time><span class="chip chip-dark">مثبت</span></div>
+  <h3>فتح باب التسجيل للصف الأول الثانوي للعام الدراسي القادم</h3><p class="muted">استقبال طلبات أولياء الأمور عبر الموقع، ثم مراجعة المستندات في المدرسة.</p></article>
+<article class="card">
+  <div class="meta"><span class="chip">تعليمي</span><time datetime="2026-12-28">28 ديسمبر 2026</time></div>
+  <h3>جداول مراجعة نصف العام لصفوف النقل</h3><p class="muted">كل صف له جدول مراجعة منفصل، ويُعلن قبل أسبوع من بداية المراجعة.</p></article>
+<article class="card">
+  <div class="meta"><span class="chip">أنشطة</span><time datetime="2026-12-24">24 ديسمبر 2026</time></div>
+  <h3>معرض العلوم السنوي: فتح باب المشاركة</h3><p class="muted">فرق من كل صف تقدم مشروعاتها، والتسجيل عبر مشرف النشاط.</p></article></div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><h2>المدرسة في صور</h2><a class="btn btn-sm" href="gallery.html">المعرض</a></div>
+  <div class="gal">
+    <button class="shot" data-full="assets/classroom.jpg"><img src="assets/classroom.jpg" alt="فصل دراسي ومعلم يكتب على السبورة" loading="lazy" width="900" height="600"><span>فصل دراسي</span></button>
+    <button class="shot" data-full="assets/lab.jpg"><img src="assets/lab.jpg" alt="معمل علوم وطلاب" loading="lazy" width="900" height="600"><span>معمل العلوم</span></button>
+    <button class="shot" data-full="assets/library.jpg"><img src="assets/library.jpg" alt="مكتبة المدرسة" loading="lazy" width="900" height="600"><span>المكتبة</span></button>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><h2>تواصل مع المدرسة</h2><a class="btn btn-sm" href="contact.html">صفحة التواصل</a></div>
+  <p class="lead">للاستفسار عن التسجيل أو الغياب أو أي إجراء إداري، ابدأ من صفحة التواصل أو أرسل طلبك من نموذج التسجيل.</p>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <a href="about.html">عن المدرسة</a>
+      <a href="guide.html">دليل التحديث</a>
+      <a href="portal.html">بوابة الطالب</a>
+      <a href="admin.html">دخول الإدارة</a>
+      <a href="contact.html">تواصل</a>
+    </div>
+    <p>مدرسة الحامول الثانوية بنين — الحامول، كفر الشيخ. الموقع لا يستخدم أي تتبع أو إعلانات أو سكربتات خارجية.</p>
+    <p class="small">الصور توضيحية، والبيانات المعلَّمة «يُضاف من المدرسة» تحددها الإدارة.</p>
+  </div>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

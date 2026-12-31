@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأخبار — مدرسة الحامول الثانوية بنين</title>
+<meta name="description" content="أخبار وإعلانات المدرسة وأرشيفها الشهري.">
+<meta name="theme-color" content="#fdfcfb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html"><span class="brand-mark">ح</span><span>مدرسة الحامول الثانوية بنين<small>الحامول، كفر الشيخ</small></span></a>
+    <span class="head-spacer"></span>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">القائمة</button>
+    <button class="icon-btn" id="themeBtn" aria-pressed="false" title="تبديل الوضع الليلي">ليلي</button>
+  </div>
+  <nav class="nav wrap" id="nav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><a href="news.html" aria-current="page">الأخبار</a><a href="schedule.html">الجدول</a><a href="portal.html">بوابة الطالب</a><a href="gallery.html">المعرض</a><a href="parents.html">أولياء الأمور</a><a href="register.html">التسجيل</a><a href="contact.html">تواصل</a></nav>
+</header>
+<main id="main" class="wrap">
+
+<section class="sec">
+  <p class="eyebrow">الأخبار والإعلانات</p>
+  <h1>كل ما يُعلن في المدرسة، بتاريخه</h1>
+  <p class="lead">كل إعلان بتاريخه وتصنيفه. الأرشيف مرتب بالشهر، والفلترة تشتغل من غير أي اتصال.</p>
+  <div class="tabs" id="catTabs" role="tablist"><button class="tab" data-cat="الكل" aria-selected="true">الكل</button><button class="tab" data-cat="إداري" aria-selected="false">إداري</button><button class="tab" data-cat="تعليمي" aria-selected="false">تعليمي</button><button class="tab" data-cat="أنشطة" aria-selected="false">أنشطة</button><button class="tab" data-cat="امتحانات" aria-selected="false">امتحانات</button></div>
+  <div class="field" style="max-width:260px"><label for="monthSel">الشهر</label><select id="monthSel"><option value="الكل">كل الشهور</option><option value="2026-12">ديسمبر 2026</option><option value="2026-11">نوفمبر 2026</option></select></div>
+  <p class="hint" id="count" style="margin:10px 0 14px"></p>
+  <div id="feed" class="grid"></div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <a href="about.html">عن المدرسة</a>
+      <a href="guide.html">دليل التحديث</a>
+      <a href="portal.html">بوابة الطالب</a>
+      <a href="admin.html">دخول الإدارة</a>
+      <a href="contact.html">تواصل</a>
+    </div>
+    <p>مدرسة الحامول الثانوية بنين — الحامول، كفر الشيخ. الموقع لا يستخدم أي تتبع أو إعلانات أو سكربتات خارجية.</p>
+    <p class="small">الصور توضيحية، والبيانات المعلَّمة «يُضاف من المدرسة» تحددها الإدارة.</p>
+  </div>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/news.js"></script>
+</body>
+</html>

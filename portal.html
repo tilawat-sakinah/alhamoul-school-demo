@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوابة الطالب — مدرسة الحامول الثانوية بنين</title>
+<meta name="description" content="الغياب والتقييمات الأسبوعية والنتيجة بكود الطالب.">
+<meta name="theme-color" content="#fdfcfb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html"><span class="brand-mark">ح</span><span>مدرسة الحامول الثانوية بنين<small>الحامول، كفر الشيخ</small></span></a>
+    <span class="head-spacer"></span>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">القائمة</button>
+    <button class="icon-btn" id="themeBtn" aria-pressed="false" title="تبديل الوضع الليلي">ليلي</button>
+  </div>
+  <nav class="nav wrap" id="nav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><a href="news.html">الأخبار</a><a href="schedule.html">الجدول</a><a href="portal.html" aria-current="page">بوابة الطالب</a><a href="gallery.html">المعرض</a><a href="parents.html">أولياء الأمور</a><a href="register.html">التسجيل</a><a href="contact.html">تواصل</a></nav>
+</header>
+<main id="main" class="wrap">
+
+<section class="sec">
+  <p class="eyebrow">بوابة الطالب</p>
+  <h1>ابحث عن نتيجتك</h1>
+  <p class="lead">كود الطالب مع آخر أربعة أرقام من الرقم القومي. لا يمكن لأي طالب أن يرى بيانات طالب آخر.</p>
+  <form class="card" id="portalForm" style="max-width:640px">
+    <div class="form" style="max-width:none">
+      <div class="field"><label for="pcode">كود الطالب</label><input id="pcode" class="ltr" inputmode="numeric" autocomplete="off" required></div>
+      <div class="field"><label for="ppin">آخر ٤ أرقام من الرقم القومي</label><input id="ppin" class="ltr" inputmode="numeric" maxlength="4" autocomplete="off" required></div>
+      <div class="btn-row"><button class="btn btn-teal" type="submit">عرض</button></div>
+      <p class="hint" id="portalMsg" role="alert"></p>
+    </div>
+  </form>
+  <div id="portalOut" style="margin-top:20px"></div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <a href="about.html">عن المدرسة</a>
+      <a href="guide.html">دليل التحديث</a>
+      <a href="portal.html">بوابة الطالب</a>
+      <a href="admin.html">دخول الإدارة</a>
+      <a href="contact.html">تواصل</a>
+    </div>
+    <p>مدرسة الحامول الثانوية بنين — الحامول، كفر الشيخ. الموقع لا يستخدم أي تتبع أو إعلانات أو سكربتات خارجية.</p>
+    <p class="small">الصور توضيحية، والبيانات المعلَّمة «يُضاف من المدرسة» تحددها الإدارة.</p>
+  </div>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/portal.js"></script>
+</body>
+</html>
