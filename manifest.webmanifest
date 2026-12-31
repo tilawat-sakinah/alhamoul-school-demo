@@ -9,6 +9,6 @@
   "background_color": "#fdfcfb",
   "theme_color": "#fdfcfb",
   "icons": [
-    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }

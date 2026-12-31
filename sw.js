@@ -1,5 +1,5 @@
 var CACHE = 'school-v1';
-var ASSETS = ['index.html','news.html','schedule.html','portal.html','gallery.html','parents.html','register.html','contact.html','about.html','guide.html','assets/style.css','assets/app.js','assets/data.js','assets/config.js','assets/hero.jpg'];
+var ASSETS = ['index.html','news.html','schedule.html','portal.html','gallery.html','parents.html','register.html','contact.html','about.html','guide.html','style.css','app.js','data.js','config.js','hero.jpg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
 });
