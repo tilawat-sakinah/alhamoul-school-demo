@@ -32,6 +32,20 @@
   });
   render();
 
+  // أرقام المدرسة من قاعدة البيانات (تُعدّل من لوحة الإدارة)
+  fetch(window.SB.url + '/rest/v1/rpc/public_settings', {
+    method: 'POST',
+    headers: { 'apikey': window.SB.key, 'Authorization': 'Bearer ' + window.SB.key, 'Content-Type': 'application/json' },
+    body: '{}'
+  }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+    if (!s) return;
+    var map = { kPupils: s.pupils, kAtt: s.attendance ? s.attendance + '%' : null, kTeachers: s.teachers, kClasses: s.classes };
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && map[id]) el.textContent = map[id];
+    });
+  }).catch(function () {});
+
   var form = document.getElementById('quickLookup');
   form.addEventListener('submit', function (e) {
     e.preventDefault();

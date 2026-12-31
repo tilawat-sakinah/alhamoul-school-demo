@@ -68,6 +68,7 @@
     { id: 'marks', label: 'الدرجات', roles: ['super_admin', 'marks_officer'] },
     { id: 'news', label: 'الأخبار', roles: ['super_admin', 'media_officer'] },
     { id: 'timetable', label: 'الجدول', roles: ['super_admin', 'absence_officer'] },
+    { id: 'settings', label: 'بيانات المدرسة', roles: ['super_admin', 'media_officer'] },
     { id: 'stats', label: 'الإحصائيات', roles: ['super_admin', 'absence_officer', 'marks_officer'] }
   ];
   var active = null;
@@ -97,6 +98,7 @@
     if (active === 'marks') marks();
     if (active === 'news') news();
     if (active === 'timetable') timetable();
+    if (active === 'settings') settings();
     if (active === 'stats') stats();
   }
 
@@ -251,6 +253,25 @@
     });
   }
 
+
+  function settings() {
+    panel('<p class="muted">جاري التحميل…</p>');
+    authFetch('/rest/v1/site_settings?select=key,value').catch(function () { return []; }).then(function (rows) {
+      var get = function (k) { var r = (rows || []).filter(function (x) { return x.key === k; })[0]; return r ? r.value : ''; };
+      var fields = [['pupils', 'عدد الطلاب'], ['attendance', 'نسبة الحضور %'], ['teachers', 'عدد المعلمين'], ['classes', 'عدد الفصول']];
+      panel('<h3>أرقام المدرسة</h3><p class="muted small">هذه الأرقام تظهر على الصفحة الرئيسية. عدّلها بأرقام المدرسة الحقيقية.</p>' +
+        '<div class="form" style="max-width:none">' + fields.map(function (f) {
+          return '<div class="field"><label>' + f[1] + '</label><input id="set-' + f[0] + '" class="ltr" value="' + esc(get(f[0])) + '"></div>';
+        }).join('') + '<div class="btn-row"><button class="btn btn-primary" id="saveSettings" type="button">حفظ</button></div><div id="setOut"></div></div>');
+      document.getElementById('saveSettings').addEventListener('click', function () {
+        var jobs = fields.map(function (f) {
+          return authFetch('/rest/v1/rpc/set_setting', { method: 'POST', body: JSON.stringify({ p_key: f[0], p_value: document.getElementById('set-' + f[0]).value.trim() }) });
+        });
+        Promise.all(jobs).then(function () { document.getElementById('setOut').innerHTML = '<p class="hint">تم الحفظ. الصفحة الرئيسية هتعرض الأرقام الجديدة.</p>'; })
+          .catch(function () { document.getElementById('setOut').innerHTML = '<p class="err">تعذر الحفظ.</p>'; });
+      });
+    });
+  }
 
   function timetable() {
     panel('<p class="muted">جاري التحميل…</p>');
