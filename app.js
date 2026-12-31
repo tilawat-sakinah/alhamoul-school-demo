@@ -2,7 +2,7 @@
   var root = document.documentElement;
   var saved = null;
   try { saved = localStorage.getItem('theme'); } catch (e) {}
-  var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  var dark = saved ? saved === 'dark' : true;
   function apply() {
     root.setAttribute('data-theme', dark ? 'dark' : 'light');
     var b = document.getElementById('themeBtn');
