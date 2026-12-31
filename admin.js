@@ -67,6 +67,7 @@
     { id: 'absence', label: 'الغياب اليومي', roles: ['super_admin', 'absence_officer'] },
     { id: 'marks', label: 'الدرجات', roles: ['super_admin', 'marks_officer'] },
     { id: 'news', label: 'الأخبار', roles: ['super_admin', 'media_officer'] },
+    { id: 'timetable', label: 'الجدول', roles: ['super_admin', 'absence_officer'] },
     { id: 'stats', label: 'الإحصائيات', roles: ['super_admin', 'absence_officer', 'marks_officer'] }
   ];
   var active = null;
@@ -95,6 +96,7 @@
     if (active === 'absence') absence();
     if (active === 'marks') marks();
     if (active === 'news') news();
+    if (active === 'timetable') timetable();
     if (active === 'stats') stats();
   }
 
@@ -246,6 +248,65 @@
           .catch(function () { out.innerHTML = '<p class="err">تعذر الرفع. راجع صلاحياتك.</p>'; });
       };
       reader.readAsText(file, 'utf-8');
+    });
+  }
+
+
+  function timetable() {
+    panel('<p class="muted">جاري التحميل…</p>');
+    Promise.all([
+      authFetch('/rest/v1/period_times?select=period_no,starts_at,ends_at&order=period_no').catch(function () { return []; }),
+      authFetch('/rest/v1/substitutions?select=grade,classroom,day_no,period_no,kind,note&on_date=eq.' + todayIso()).catch(function () { return []; })
+    ]).then(function (r) {
+      var times = r[0] || [], subs = r[1] || [];
+      var dayNames = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+      panel('<h3>أوقات الحصص</h3><p class="muted small">الوقت بصيغة 24 ساعة. التغيير يسري على مؤشر الحصة الحالية في صفحة الجدول.</p>' +
+        '<div class="table-wrap"><table><thead><tr><th>الحصة</th><th>تبدأ</th><th>تنتهي</th></tr></thead><tbody>' +
+        times.map(function (t) {
+          return '<tr><td>' + t.period_no + '</td><td><input class="ltr" data-p="' + t.period_no + '" data-k="s" value="' + String(t.starts_at).slice(0,5) + '" style="min-height:40px"></td>' +
+            '<td><input class="ltr" data-p="' + t.period_no + '" data-k="e" value="' + String(t.ends_at).slice(0,5) + '" style="min-height:40px"></td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<div class="btn-row" style="margin-top:10px"><button class="btn btn-primary" id="saveTimes" type="button">حفظ الأوقات</button></div>' +
+        '<h3 style="margin-top:24px">تغيير حصة اليوم</h3><p class="muted small">يُسجَّل بتاريخ اليوم فقط، ويختفي تلقائيًا بكرة.</p>' +
+        '<div class="form" style="max-width:none">' +
+        '<div class="field"><label>الصف</label><input id="subGrade" placeholder="الأول الثانوي"></div>' +
+        '<div class="field"><label>الفصل (اختياري)</label><input id="subClass" placeholder="١/٢"></div>' +
+        '<div class="field"><label>اليوم</label><select id="subDay">' + dayNames.map(function (d, i) { return '<option value="' + i + '">' + d + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field"><label>الحصة</label><select id="subPeriod">' + [1,2,3,4,5,6,7].map(function (n) { return '<option value="' + n + '">' + n + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field"><label>النوع</label><select id="subKind"><option value="free">حصة فراغ</option><option value="activity">نشاط</option><option value="other">أخرى</option></select></div>' +
+        '<div class="field"><label>ملاحظة</label><input id="subNote" placeholder="مثال: المعلم غائب"></div>' +
+        '<div class="btn-row"><button class="btn btn-primary" id="saveSub" type="button">تسجيل التغيير</button></div>' +
+        '<div id="subOut"></div></div>' +
+        '<h3 style="margin-top:24px">تغييرات النهاردة</h3>' +
+        (subs.length ? '<div class="rows">' + subs.map(function (x) {
+          return '<div class="row"><div class="row-main"><div class="row-name">' + esc(x.grade) + (x.classroom ? ' — ' + esc(x.classroom) : '') + '</div><div class="row-detail">' + dayNames[x.day_no] + ' · الحصة ' + x.period_no + ' · ' + esc(x.note || x.kind) + '</div></div></div>';
+        }).join('') + '</div>' : '<p class="muted">مفيش تغييرات مسجلة النهاردة.</p>'));
+
+      document.getElementById('saveTimes').addEventListener('click', function () {
+        var inputs = Array.prototype.slice.call(document.querySelectorAll('[data-p]'));
+        var rows = {};
+        inputs.forEach(function (i) { var p = i.getAttribute('data-p'); rows[p] = rows[p] || {}; rows[p][i.getAttribute('data-k')] = i.value; });
+        var list = Object.keys(rows).map(function (p) { return { period_no: Number(p), starts_at: rows[p].s, ends_at: rows[p].e }; });
+        authFetch('/rest/v1/period_times', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(list) })
+          .then(function () { document.getElementById('subOut').innerHTML = '<p class="hint">تم حفظ الأوقات.</p>'; })
+          .catch(function () { document.getElementById('subOut').innerHTML = '<p class="err">تعذر الحفظ.</p>'; });
+      });
+      document.getElementById('saveSub').addEventListener('click', function () {
+        var body = {
+          p_grade: document.getElementById('subGrade').value.trim(),
+          p_classroom: document.getElementById('subClass').value.trim() || null,
+          p_day: Number(document.getElementById('subDay').value),
+          p_period: Number(document.getElementById('subPeriod').value),
+          p_kind: document.getElementById('subKind').value,
+          p_note: document.getElementById('subNote').value.trim() || null
+        };
+        if (!body.p_grade) { document.getElementById('subOut').innerHTML = '<p class="err">اكتب الصف.</p>'; return; }
+        authFetch('/rest/v1/rpc/set_substitution', { method: 'POST', body: JSON.stringify(body) })
+          .then(function (res) {
+            document.getElementById('subOut').innerHTML = res && res.error ? '<p class="err">' + esc(res.message || 'تعذر التسجيل') + '</p>' : '<p class="hint">تم تسجيل التغيير لليوم.</p>';
+          })
+          .catch(function () { document.getElementById('subOut').innerHTML = '<p class="err">تعذر التسجيل.</p>'; });
+      });
     });
   }
 

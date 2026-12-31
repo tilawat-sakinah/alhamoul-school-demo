@@ -22,21 +22,27 @@
   <nav class="nav wrap" id="nav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><a href="news.html">الأخبار</a><a href="schedule.html" aria-current="page">الجدول</a><a href="portal.html">بوابة الطالب</a><a href="gallery.html">المعرض</a><a href="parents.html">أولياء الأمور</a><a href="register.html">التسجيل</a><a href="contact.html">تواصل</a></nav>
 </header>
 <main id="main" class="wrap">
-
 <section class="sec">
   <p class="eyebrow">الجداول</p>
   <h1>جدول الحصص</h1>
-  <p class="lead">اختر الصف، وابدأ بحصص اليوم. الجدول الأسبوعي كامل تحت.</p>
-  <div class="tabs" id="gradeTabs" role="tablist"></div>
-  <div class="tabs" id="viewTabs" role="tablist">
+  <p class="lead">حصة اليوم والحصة اللي بعدها، وحصص بكرة، والجدول الكامل. الصف والفصل بيتحفظوا على جهازك.</p>
+  <div class="card" id="nowCard" style="margin-bottom:16px">
+    <p class="muted small" style="margin:0">جاري قراءة الوقت…</p>
+  </div>
+  <div class="form" style="max-width:none;gap:12px">
+    <div class="field"><label for="gSel">الصف</label><select id="gSel"></select></div>
+    <div class="field"><label for="cSel">الفصل (اختياري)</label><input id="cSel" placeholder="مثال: ١/٢"></div>
+  </div>
+  <div class="tabs" id="viewTabs" role="tablist" style="margin-top:14px">
     <button class="tab" data-view="today" aria-selected="true">حصص اليوم</button>
+    <button class="tab" data-view="tomorrow" aria-selected="false">حصص الغد</button>
     <button class="tab" data-view="week" aria-selected="false">الأسبوع كامل</button>
   </div>
   <div id="schedOut"></div>
-  <div class="note" style="margin-top:16px">أوقات بداية ونهاية كل حصة تُضاف من المدرسة، وتظهر هنا بمجرد إضافتها.</div>
+  <div class="btn-row" style="margin-top:16px"><button class="btn" id="printBtn" type="button">طباعة / حفظ PDF</button></div>
+  <div class="note" style="margin-top:14px" id="timesNote">أوقات الحصص تُضبط من لوحة الإدارة.</div>
   <p class="muted small" id="gradeNote"></p>
 </section>
-
 </main>
 <footer>
   <div class="wrap">
