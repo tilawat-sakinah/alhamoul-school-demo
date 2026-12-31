@@ -1,6 +1,6 @@
 (function () {
   var present = 0, late = 0, absent = 3;
-  var names = ['طالب تجريبي ١', 'طالب تجريبي ٢', 'طالب تجريبي ٣', 'طالبة تجريبية ٤', 'طالب تجريبي ٥'];
+  var names = ['طالب تجريبي ١', 'طالب تجريبي ٢', 'طالب تجريبي ٣', 'طالب تجريبي ٤', 'طالب تجريبي ٥'];
   var phones = ['0100 000 0001', '0100 000 0002', '0100 000 0003'];
   var i = 0;
 
@@ -49,10 +49,10 @@
     documents: null,
     fees: null,
     uniform: null,
-    bus: null,
+    transfer: null,
     absence: 'متابعة الغياب من بوابة الطالب: كود الطالب مع آخر ٤ أرقام من الرقم القومي، ثم تبويب «الغياب».'
   };
-  var labels = { documents: 'المستندات المطلوبة', fees: 'المصروفات', uniform: 'الزي المدرسي', bus: 'الباص وخط السير' };
+  var labels = { documents: 'المستندات المطلوبة', fees: 'المصروفات', uniform: 'الزي المدرسي', transfer: 'التحويلات من وإلى المدرسة' };
   document.getElementById('askChips').addEventListener('click', function (e) {
     var b = e.target.closest('[data-q]'); if (!b) return;
     var k = b.getAttribute('data-q');
